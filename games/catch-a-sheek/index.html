@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Catch a Baby Daddy Sheek - Daddy Sheek Games</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #2f6b3a; overflow: hidden; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+    body { display: flex; align-items: center; justify-content: center; }
+    canvas { touch-action: none; display: block; }
+    a.home { position: fixed; top: 6px; left: 10px; color: #e8f6e0; font: 12px sans-serif; text-decoration: none; opacity: .75; z-index: 2; }
+    a.home:hover { opacity: 1; }
+    #nameBox { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(13, 35, 64, 0.45); z-index: 3; }
+    #nameBox[hidden] { display: none; }
+    #nameBox form { background: #fff8e6; border: 4px solid #0d2340; border-radius: 16px; box-shadow: 6px 6px 0 #0d2340; padding: 22px 26px; text-align: center; width: min(360px, 84vw); }
+    #nameBox h2 { margin: 0 0 6px; color: #0d2340; font-size: 26px; }
+    #nameBox p { margin: 0 0 14px; color: #3d5470; }
+    #nameBox input { width: 100%; box-sizing: border-box; font: inherit; font-size: 24px; padding: 8px 12px; border: 3px solid #0d2340; border-radius: 10px; text-align: center; }
+    #nameBox button { margin-top: 14px; font: inherit; font-size: 22px; font-weight: bold; padding: 8px 34px; background: #ffd84a; color: #0d2340; border: 3px solid #0d2340; border-radius: 12px; box-shadow: 3px 3px 0 #0d2340; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <a class="home" href="../../index.html">&larr; all games</a>
+  <canvas id="game"></canvas>
+  <div id="nameBox" hidden>
+    <form id="nameForm">
+      <h2>Time's up!</h2>
+      <p>Who was catching sheeks?</p>
+      <input id="nameInput" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type your name">
+      <button type="submit">OK</button>
+    </form>
+  </div>
+  <script src="js/critters.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

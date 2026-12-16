@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daddy Sheek Games</title>
+  <style>
+    body { margin: 0; min-height: 100vh; background: linear-gradient(#7fd3ff, #2a8fd6 55%, #1f6fb2); font-family: system-ui, sans-serif; color: #0d2340; }
+    header { text-align: center; padding: 40px 16px 12px; }
+    h1 { margin: 0; font-size: 44px; letter-spacing: 2px; color: #fff; text-shadow: 3px 3px 0 #0d2340; }
+    header p { margin: 8px 0 0; color: #0d2340; font-weight: 600; }
+    main { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; padding: 24px; }
+    a.card { display: block; width: 260px; background: #fff8e6; border: 4px solid #0d2340; border-radius: 14px; text-decoration: none; color: inherit; box-shadow: 6px 6px 0 #0d2340; transition: transform .1s; }
+    a.card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #0d2340; }
+    a.card canvas { display: block; width: 100%; image-rendering: pixelated; border-bottom: 4px solid #0d2340; border-radius: 10px 10px 0 0; background: #4fc3cf; }
+    a.card h2 { margin: 10px 14px 4px; font-size: 22px; }
+    a.card p { margin: 0 14px 14px; font-size: 14px; }
+    .soon { opacity: .55; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DADDY SHEEK GAMES</h1>
+    <p>Pick a game!</p>
+  </header>
+  <main>
+    <a class="card" href="games/reef-hopper/index.html">
+      <canvas id="reef" width="130" height="70"></canvas>
+      <h2>Reef Hopper</h2>
+      <p>Hop past the beach buggies, then ride the sharks to the tide pools. Mouths shut only!</p>
+    </a>
+    <a class="card" href="games/build-a-sheek/index.html">
+      <canvas id="build" width="520" height="280" style="image-rendering:auto;background:#bfe9ff"></canvas>
+      <h2>Build a Baby Daddy Sheek</h2>
+      <p>Follow the instruction book and click the bricks to build a baby shark.</p>
+    </a>
+    <a class="card" href="games/catch-a-sheek/index.html">
+      <canvas id="catch" width="520" height="280" style="image-rendering:auto;background:#5fae4e"></canvas>
+      <h2>Catch a Baby Daddy Sheek</h2>
+      <p>Tap the shark in the pond as many times as you can in 20 seconds. Only Isaac keeps them!</p>
+    </a>
+  </main>
+  <script src="games/reef-hopper/js/sprites.js"></script>
+  <script>
+    // a little picture for the card, drawn with the game's own sprites
+    const g = document.getElementById('reef').getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.fillStyle = '#1f6fb2'; g.fillRect(0, 0, 130, 32);
+    g.fillStyle = '#d8bd85'; g.fillRect(0, 32, 130, 6);
+    g.fillStyle = '#f0d79f'; g.fillRect(0, 38, 130, 32);
+    g.drawImage(Sprites.shark.big.right[0], 60, 9);
+    g.drawImage(Sprites.shark.shark.openLeft[0], 6, 2);
+    g.drawImage(Sprites.frog, 82, 7);
+    g.drawImage(Sprites.traffic['buggy-orange'].right[0], 14, 42);
+    g.drawImage(Sprites.traffic.guard.left[0], 96, 50);
+  </script>
+  <script src="games/build-a-sheek/js/bricks.js"></script>
+  <script>
+    // the finished brick shark for the second card
+    (() => {
+      const S = [[2,1,0,4,2,'white'],[6,1,0,4,2,'white'],[2,0,1,4,2,'white'],[2,2,1,4,2,'white'],[6,0,1,4,2,'white'],[6,2,1,4,2,'white'],
+        [1,1,1,1,2,'white'],[10,1,1,1,2,'white'],[4,-1,1,2,1,'blue'],[4,4,1,2,1,'blue'],[3,0,2,4,2,'blue'],[3,2,2,4,2,'blue'],[7,0,2,4,2,'blue'],[7,2,2,4,2,'blue'],
+        [0,1,2,1,2,'blue'],[1,0,2,1,4,'blue'],[2,1,2,1,2,'blue'],[2,0,2,1,1,'blue','-z'],[2,3,2,1,1,'blue','+z'],
+        [2,0,3,4,2,'blue'],[2,2,3,4,2,'blue'],[6,0,3,4,2,'blue'],[6,2,3,4,2,'blue'],[1,1,3,1,2,'blue'],[11,1,2,1,2,'blue'],[10,1,3,2,2,'blue'],[12,1,3,1,2,'blue'],
+        [5,1,4,2,2,'blue'],[6,1,5,1,2,'blue'],[12,1,4,2,2,'blue'],[13,1,5,1,2,'blue']]
+        .map(([x,z,l,w,d,color,print]) => ({ x, z, l, w, d, color, print }));
+      const c = document.getElementById('build'), g2 = c.getContext('2d');
+      Bricks.render(g2, { yaw: -0.5, pitch: 0.6, scale: 22, cx: 260, cy: 168, ox: 7, oy: 3, oz: 2 }, S);
+    })();
+  </script>
+  <script src="games/catch-a-sheek/js/critters.js"></script>
+  <script>
+    // the pond for the third card
+    (() => {
+      const g = document.getElementById('catch').getContext('2d');
+      g.fillStyle = '#e9d39a'; g.beginPath(); g.ellipse(260, 150, 230, 128, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#4fb3dd'; g.beginPath(); g.ellipse(260, 150, 214, 114, 0, 0, Math.PI * 2); g.fill();
+      Critters.draw(g, 'clown', 120, 110, 1, 1, 0);
+      Critters.draw(g, 'crab', 390, 200, 1, 1, 0);
+      Critters.draw(g, 'jelly', 400, 95, 0.9, 1, 0);
+      Critters.draw(g, 'star', 150, 205, 0.9, 1, 0.6);
+      Critters.draw(g, 'shark', 265, 150, 1.25, -1, 0.3);
+    })();
+  </script>
+</body>
+</html>
